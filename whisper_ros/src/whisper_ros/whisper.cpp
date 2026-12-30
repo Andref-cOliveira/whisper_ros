@@ -64,11 +64,6 @@ Whisper::Whisper(const std::string &model,
     }
   }
 
-  // Own the language buffer so wparams.language never dangles when the
-  // language is changed at runtime (same pattern as initial_prompt_str).
-  this->language_str = this->wparams.language ? this->wparams.language : "en";
-  this->wparams.language = this->language_str.c_str();
-
   // initialize openvino encoder
   // this has no effect on whisper.cpp builds
   // that don't have OpenVINO configured
@@ -233,20 +228,4 @@ void Whisper::reset_init_prompt() {
   WHISPER_LOG_DEBUG("Resetting initial prompt");
   this->initial_prompt_str.clear();
   this->wparams.initial_prompt = "";
-}
-
-bool Whisper::set_language(const std::string &language) {
-  if (language.empty() || whisper_lang_id(language.c_str()) == -1) {
-    WHISPER_LOG_WARN("Unknown language '%s'", language.c_str());
-    return false;
-  }
-  if (!whisper_is_multilingual(this->ctx) && language != "en") {
-    WHISPER_LOG_WARN("Model is not multilingual; cannot set language '%s'",
-                     language.c_str());
-    return false;
-  }
-  this->language_str = language;
-  this->wparams.language = this->language_str.c_str();
-  WHISPER_LOG_INFO("Transcription language set to '%s'", language.c_str());
-  return true;
 }
