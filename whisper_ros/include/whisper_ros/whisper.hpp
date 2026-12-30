@@ -101,6 +101,12 @@ public:
   /// Resets the initial prompt to its default state.
   void reset_init_prompt();
 
+  /// Sets the transcription language at runtime.
+  /// @param language The whisper language code (e.g. "pt", "en").
+  /// @return True if the language is valid for the loaded model and was
+  /// applied; false otherwise.
+  bool set_language(const std::string &language);
+
 protected:
   /// Number of processors used for parallel processing.
   int n_processors;

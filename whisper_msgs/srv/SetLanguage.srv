@@ -1,0 +1,8 @@
+# Language code accepted by whisper (e.g. "pt", "en"). Unknown codes, or
+# codes unsupported by the loaded model, are rejected.
+string language
+---
+# True if the transcription language was changed.
+bool success
+# Human-readable result (for UI status display).
+string message
